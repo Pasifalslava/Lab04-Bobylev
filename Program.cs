@@ -113,3 +113,56 @@ switch (grade)
         Console.WriteLine("Неверная оценка");
         break;
 }
+
+// --- Генератор индивидуального варианта ---
+Console.WriteLine("\n=== Индивидуальный вариант ===");
+Console.Write("Введите свою фамилию: ");
+string surname = Console.ReadLine()!.Trim();
+
+if (string.IsNullOrEmpty(surname))
+{
+    Console.WriteLine("Фамилия не введена. Завершение работы.");
+    return;
+}
+
+Random rnd = new(surname.GetHashCode() + DateTime.Now.DayOfYear);
+
+var assigned = Enumerable.Range(1, 10)
+    .OrderBy(_ => rnd.Next())
+    .Take(2)
+    .OrderBy(x => x)
+    .ToList();
+
+Console.WriteLine($"Задачи: №{assigned[0]} и №{assigned[1]}");
+
+// --- Индивидуальное задание: Вариант 1 (Определение знака числа) ---
+Console.WriteLine("\n=== Индивидуальное задание: Вариант 1 ===");
+Console.Write("Введите целое число: ");
+int signNumber = int.Parse(Console.ReadLine()!);
+
+if (signNumber > 0)
+{
+    Console.WriteLine("Положительное");
+}
+else if (signNumber < 0)
+{
+    Console.WriteLine("Отрицательное");
+}
+else
+{
+    Console.WriteLine("Ноль");
+}
+
+// --- Индивидуальное задание: Вариант 2 (Проверка возраста для доступа) ---
+Console.WriteLine("\n=== Индивидуальное задание: Вариант 2 ===");
+Console.Write("Введите ваш возраст: ");
+int userAge = int.Parse(Console.ReadLine()!);
+
+if (userAge >= 18)
+{
+    Console.WriteLine("Доступ разрешён");
+}
+else
+{
+    Console.WriteLine("Доступ запрещён");
+}
