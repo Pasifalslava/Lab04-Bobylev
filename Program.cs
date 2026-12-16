@@ -76,3 +76,40 @@ Console.WriteLine($"День недели: {dayName}");
 int numberCheck = 7;
 string parityResult = (numberCheck % 2 == 0) ? "чётное" : "нечётное";
 Console.WriteLine($"Число {numberCheck} — {parityResult}");
+
+//самостоятельная работа 
+// --- Самостоятельная задача А: Чётное или нечётное ---
+Console.WriteLine("\n=== Самостоятельная задача А ===");
+Console.Write("Введите целое число: ");
+int userNum = int.Parse(Console.ReadLine()!);
+if (userNum % 2 == 0)
+{
+    Console.WriteLine("Число чётное");
+}
+else
+{
+    Console.WriteLine("Число нечётное");
+}
+
+// --- Самостоятельная задача Б: Оценка словами ---
+Console.WriteLine("\n=== Самостоятельная задача Б ===");
+Console.Write("Введите оценку (от 2 до 5): ");
+int grade = int.Parse(Console.ReadLine()!);
+switch (grade)
+{
+    case 5:
+        Console.WriteLine("Отлично");
+        break;
+    case 4:
+        Console.WriteLine("Хорошо");
+        break;
+    case 3:
+        Console.WriteLine("Удовлетворительно");
+        break;
+    case 2:
+        Console.WriteLine("Неудовлетворительно");
+        break;
+    default:
+        Console.WriteLine("Неверная оценка");
+        break;
+}
